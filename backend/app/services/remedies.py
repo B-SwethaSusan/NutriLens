@@ -36,7 +36,9 @@ def seed_home_remedies(db: Session) -> None:
 
 class RemedyService:
     @staticmethod
-    def search(db: Session, query: str | None = None, tag: str | None = None, limit: int = 30) -> list[HomeRemedy]:
+    def search(db: Session, query: str | None = None, tag: str | None = None, limit: int = 300) -> list[HomeRemedy]:
+        # 300 comfortably covers every curated remedy (94) plus community ones;
+        # the old limit of 30 hid most remedies unless the user searched.
         statement = select(HomeRemedy).where(HomeRemedy.status == "approved")
         results = list(db.scalars(statement.order_by(HomeRemedy.upvotes.desc(), HomeRemedy.created_at.desc())))
         if tag:

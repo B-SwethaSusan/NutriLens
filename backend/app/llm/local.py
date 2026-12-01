@@ -6,5 +6,5 @@ class LocalLLMProvider:
         question = context.split("Question:", 1)[-1].strip().split("\n", 1)[0]
         return (
             "I could not call the configured language model in local mode. "
-            f"Your question was: {question}. Configure MISTRAL_API_KEY to generate an answer from the retrieved context."
+            f"Your question was: {question}. Set GEMINI_API_KEY (or MISTRAL_API_KEY with LLM_PROVIDER=mistral) to generate an answer from the retrieved context."
         )

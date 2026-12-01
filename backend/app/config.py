@@ -12,7 +12,8 @@ class Settings(BaseSettings):
     debug: bool = False
     api_prefix: str = "/api"
     secret_key: str = Field(default="change-me-in-production", min_length=16)
-    access_token_expire_minutes: int = 60 * 24
+    # 30 days: people tracking progress daily shouldn't have to sign in every day.
+    access_token_expire_minutes: int = 60 * 24 * 30
     cors_origins: str = "http://localhost:5173,http://localhost:3000"
 
     database_url: str = "sqlite:///./nutrition_rag.db"

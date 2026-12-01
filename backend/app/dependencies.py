@@ -37,12 +37,23 @@ def _get_or_create_guest_user(db: DbSession) -> User:
 
 
 def get_current_user(token: Annotated[str | None, Depends(oauth2_scheme)], db: DbSession) -> User:
+    # No token at all -> the shared guest workspace (lets visitors try the
+    # app without signing up).
     if not token:
         return _get_or_create_guest_user(db)
+    # A token WAS sent but is expired/invalid, or its account is gone ->
+    # 401 so the app asks the person to sign in again. Silently falling
+    # back to the guest workspace here would make a signed-in user think
+    # they're still in their own account while actually seeing (and
+    # writing into) the shared guest data.
     user_id = decode_access_token(token)
     user = db.get(User, user_id) if user_id else None
     if not user or not user.is_active:
-        return _get_or_create_guest_user(db)
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Your session has expired. Please sign in again.",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
     return user
 
 

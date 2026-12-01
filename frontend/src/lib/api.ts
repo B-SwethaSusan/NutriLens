@@ -9,8 +9,12 @@ api.interceptors.request.use((config) => {
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (error.response?.status === 401) {
+    // A signed-in session that has expired: send the person to sign in again
+    // (a wrong password on the login form also returns 401, but no token is
+    // stored then, so it doesn't redirect).
+    if (error.response?.status === 401 && localStorage.getItem('nutrilens_token')) {
       localStorage.removeItem('nutrilens_token')
+      if (!window.location.pathname.startsWith('/login')) window.location.assign('/login?expired=1')
     }
     return Promise.reject(error)
   },

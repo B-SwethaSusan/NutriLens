@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { Layout } from './components/Layout'
+import { LoginPage, SignupPage } from './pages/AuthPages'
 import { DashboardPage } from './pages/DashboardPage'
 import { DietPlanPage } from './pages/DietPlanPage'
 import { FoodPhotoPage } from './pages/FoodPhotoPage'
@@ -11,6 +12,8 @@ import { WorkspacePage } from './pages/WorkspacePage'
 export default function App() {
   return (
     <Routes>
+      <Route path="login" element={<LoginPage />} />
+      <Route path="signup" element={<SignupPage />} />
       <Route element={<Layout />}>
         <Route index element={<DashboardPage />} />
         <Route path="diet-plan" element={<DietPlanPage />} />
